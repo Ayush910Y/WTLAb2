@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Application &amp; Registration Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Institutional Header -->
+        <header class="portal-header no-print">
+            <div class="header-inner">
+                <div class="header-top">
+                    <span class="portal-badge">Academic Session 2026–2027</span>
+                    <button type="button" id="fillSampleBtn" class="btn btn-ghost btn-sm" title="Populate sample values for quick testing">
+                        Fill Sample Data
+                    </button>
+                </div>
+                <h1>Online Program Application &amp; Registration</h1>
+                <p class="header-subtitle">
+                    Complete all mandatory fields (<span class="required-star">*</span>) below. Your formatted registration summary will be generated upon submission.
+                </p>
+            </div>
+        </header>
+
+        <main class="main-container">
+            <!-- Global Form Alert -->
+            <div id="formAlert" class="alert alert-error no-print" role="alert" hidden></div>
+
+            <!-- Application Form View -->
+            <section id="formSection" class="card form-card">
+                <form id="applicationForm" action="api/submit.php" method="POST" novalidate>
+                    <!-- Section 1: Personal Information -->
+                    <fieldset class="form-section">
+                        <legend class="section-legend">
+                            <span class="section-step">01</span>
+                            Personal Information
+                        </legend>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="firstName">First Name <span class="required-star">*</span></label>
+                                <input type="text" id="firstName" name="firstName" placeholder="e.g., Aarav" autocomplete="given-name" required>
+                                <span class="error-text" id="firstNameError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lastName">Last Name <span class="required-star">*</span></label>
+                                <input type="text" id="lastName" name="lastName" placeholder="e.g., Sharma" autocomplete="family-name" required>
+                                <span class="error-text" id="lastNameError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dob">
+                                    Date of Birth (DD-MM-YYYY) <span class="required-star">*</span>
+                                    <span id="ageDisplay" class="inline-badge" hidden></span>
+                                </label>
+                                <input type="text" id="dob" name="dob" placeholder="DD-MM-YYYY" maxlength="10" inputmode="numeric" required>
+                                <span class="error-text" id="dobError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="nationality">Nationality <span class="required-star">*</span></label>
+                                <select id="nationality" name="nationality" required>
+                                    <option value="">-- Select Nationality --</option>
+                                    <option value="Indian">Indian</option>
+                                    <option value="International / NRI">International / NRI</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span class="error-text" id="nationalityError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Gender <span class="required-star">*</span> <small class="label-hint">(Tick one)</small></label>
+                                <div class="option-group option-group-inline" id="genderGroup">
+                                    <label class="option-pill tick-box-option">
+                                        <input type="checkbox" name="gender" value="Male">
+                                        <span>Male</span>
+                                    </label>
+                                    <label class="option-pill tick-box-option">
+                                        <input type="checkbox" name="gender" value="Female">
+                                        <span>Female</span>
+                                    </label>
+                                </div>
+                                <span class="error-text" id="genderError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="category">Admission Category <span class="required-star">*</span></label>
+                                <select id="category" name="category" required>
+                                    <option value="">-- Select Category --</option>
+                                    <option value="General">General</option>
+                                    <option value="OBC">OBC</option>
+                                    <option value="SC">SC</option>
+                                    <option value="ST">ST</option>
+                                    <option value="EWS">EWS</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span class="error-text" id="categoryError"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Section 2: Contact & Address Details -->
+                    <fieldset class="form-section">
+                        <legend class="section-legend">
+                            <span class="section-step">02</span>
+                            Contact &amp; Address Details
+                        </legend>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="required-star">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="e.g., aarav.sharma@example.com" autocomplete="email" required>
+                                <span class="error-text" id="emailError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Mobile Number (10 digits) <span class="required-star">*</span></label>
+                                <input type="tel" id="phone" name="phone" placeholder="e.g., 9876543210" maxlength="10" autocomplete="tel" required>
+                                <span class="error-text" id="phoneError"></span>
+                            </div>
+
+                            <div class="form-group span-2">
+                                <label for="resAddress">Residential Street Address <span class="required-star">*</span></label>
+                                <textarea id="resAddress" name="resAddress" rows="2" placeholder="House/Flat No., Street, Area, Landmark" required></textarea>
+                                <span class="error-text" id="resAddressError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="resCity">City <span class="required-star">*</span></label>
+                                <input type="text" id="resCity" name="resCity" placeholder="e.g., Bengaluru" required>
+                                <span class="error-text" id="resCityError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="resState">State <span class="required-star">*</span></label>
+                                <input type="text" id="resState" name="resState" placeholder="e.g., Karnataka" required>
+                                <span class="error-text" id="resStateError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="resPincode">PIN / Postal Code (6 digits) <span class="required-star">*</span></label>
+                                <input type="text" id="resPincode" name="resPincode" placeholder="e.g., 560004" maxlength="6" required>
+                                <span class="error-text" id="resPincodeError"></span>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="sameAddress" name="sameAddress" value="yes" checked>
+                                <span>Permanent address is the same as residential address</span>
+                            </label>
+                        </div>
+
+                        <!-- Conditional Permanent Address Block -->
+                        <div id="permanentAddressGroup" class="sub-panel" style="display: none;">
+                            <h3 class="sub-panel-title">Permanent Address</h3>
+                            <div class="form-grid">
+                                <div class="form-group span-2">
+                                    <label for="permAddress">Permanent Street Address <span class="required-star">*</span></label>
+                                    <textarea id="permAddress" name="permAddress" rows="2" placeholder="Permanent House/Flat No., Street, Area"></textarea>
+                                    <span class="error-text" id="permAddressError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="permCity">City <span class="required-star">*</span></label>
+                                    <input type="text" id="permCity" name="permCity" placeholder="e.g., Mysuru">
+                                    <span class="error-text" id="permCityError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="permState">State <span class="required-star">*</span></label>
+                                    <input type="text" id="permState" name="permState" placeholder="e.g., Karnataka">
+                                    <span class="error-text" id="permStateError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="permPincode">PIN / Postal Code (6 digits) <span class="required-star">*</span></label>
+                                    <input type="text" id="permPincode" name="permPincode" placeholder="e.g., 570001" maxlength="6">
+                                    <span class="error-text" id="permPincodeError"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Section 3: Declaration -->
+                    <fieldset class="form-section">
+                        <legend class="section-legend">
+                            <span class="section-step">03</span>
+                            Declaration
+                        </legend>
+
+                        <div class="declaration-box">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="declaration" name="declaration" value="accepted" required>
+                                <span>
+                                    I hereby declare that all details furnished in this online application form are true, complete, and accurate to the best of my knowledge. <span class="required-star">*</span>
+                                </span>
+                            </label>
+                            <span class="error-text" id="declarationError"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Live Application Checklist -->
+                    <div class="checklist-panel" id="applicationChecklist" aria-label="Application validation checklist">
+                        <div class="checklist-header">
+                            <h3>Pre-Submission Checklist</h3>
+                            <span class="checklist-summary" id="checklistSummary">0 of 5 completed</span>
+                        </div>
+                        <ul class="checklist-items">
+                            <li class="checklist-item" id="chkName">
+                                <span class="chk-icon" aria-hidden="true"></span>
+                                <span>Valid Full Name (First &amp; Last Name)</span>
+                            </li>
+                            <li class="checklist-item" id="chkDob">
+                                <span class="chk-icon" aria-hidden="true"></span>
+                                <span>Date of Birth in <code>DD-MM-YYYY</code> format (Age 15–80)</span>
+                            </li>
+                            <li class="checklist-item" id="chkGender">
+                                <span class="chk-icon" aria-hidden="true"></span>
+                                <span>Gender tick box selected (Male or Female)</span>
+                            </li>
+                            <li class="checklist-item" id="chkContact">
+                                <span class="chk-icon" aria-hidden="true"></span>
+                                <span>Valid Email, 10-digit Mobile &amp; Complete Address</span>
+                            </li>
+                            <li class="checklist-item" id="chkDeclaration">
+                                <span class="chk-icon" aria-hidden="true"></span>
+                                <span>Declaration checkbox ticked</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="form-actions">
+                        <button type="reset" id="resetBtn" class="btn btn-secondary">Reset Form</button>
+                        <button type="submit" id="submitBtn" class="btn btn-primary">
+                            <span class="btn-label">Submit Application</span>
+                            <span class="btn-spinner" hidden aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Formatted / Styled Submission Output View (Displayed upon PHP Success) -->
+            <section id="submissionResult" class="card receipt-card" hidden aria-live="polite">
+                <div class="receipt-banner">
+                    <div class="receipt-status">
+                        <span class="status-icon" aria-hidden="true">&#10003;</span>
+                        <div>
+                            <span class="status-kicker">Registration Confirmed</span>
+                            <h2>Application Submitted Successfully</h2>
+                        </div>
+                    </div>
+                    <div class="receipt-ref-box">
+                        <span class="ref-label">Application ID</span>
+                        <strong class="ref-code" id="resAppId">--</strong>
+                        <span class="ref-time" id="resTimestamp">--</span>
+                    </div>
+                </div>
+
+                <div class="receipt-profile-bar">
+                    <div class="receipt-avatar" id="resAvatarBox">
+                        <span id="resInitials" class="avatar-initials">AA</span>
+                    </div>
+                    <div class="receipt-profile-meta">
+                        <h3 id="resFullName">--</h3>
+                        <p id="resEmailLine">--</p>
+                        <span class="entry-badge" id="resCategoryBadge">--</span>
+                    </div>
+                </div>
+
+                <div class="receipt-sections">
+                    <div class="receipt-block">
+                        <h4>Personal Information</h4>
+                        <dl class="detail-grid">
+                            <div class="detail-item"><dt>Date of Birth</dt><dd id="resDob">--</dd></div>
+                            <div class="detail-item"><dt>Age</dt><dd id="resAge">--</dd></div>
+                            <div class="detail-item"><dt>Gender</dt><dd id="resGender">--</dd></div>
+                            <div class="detail-item"><dt>Nationality</dt><dd id="resNationality">--</dd></div>
+                            <div class="detail-item"><dt>Admission Category</dt><dd id="resCategory">--</dd></div>
+                        </dl>
+                    </div>
+
+                    <div class="receipt-block">
+                        <h4>Contact &amp; Address</h4>
+                        <dl class="detail-grid">
+                            <div class="detail-item"><dt>Email Address</dt><dd id="resEmail">--</dd></div>
+                            <div class="detail-item"><dt>Mobile Number</dt><dd id="resPhone">--</dd></div>
+                            <div class="detail-item span-2"><dt>Residential Address</dt><dd id="resResidential">--</dd></div>
+                            <div class="detail-item span-2"><dt>Permanent Address</dt><dd id="resPermanent">--</dd></div>
+                        </dl>
+                    </div>
+                </div>
+
+                <div class="receipt-footer-note">
+                    <span>Verified via PHP server processing • Declaration Accepted</span>
+                    <span class="print-only-stamp">Generated by Online Application Portal</span>
+                </div>
+
+                <div class="receipt-actions no-print">
+                    <button type="button" id="printBtn" class="btn btn-primary">Print / Save as PDF</button>
+                    <button type="button" id="newAppBtn" class="btn btn-secondary">Submit Another Application</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="portal-footer no-print">
+            <p>Web Technology Laboratory (BCSL504) • HTML5, CSS3, JavaScript, jQuery &amp; PHP</p>
+        </footer>
+    </div>
+
+    <!-- jQuery 3.7.1 CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
